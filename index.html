@@ -95,12 +95,12 @@
     </div>
 
     <div class="tool-card">
-      <h2>2. Drop-In ErgoScript + Bytecode AST Auditor &amp; 1-Line Action (<code>ergo-redteam-lab</code> v0.3.0)</h2>
-      <p><strong>1-Line GitHub Action</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.3.0</code>) + prebuilt fat JAR (~2s in CI): runs 10 source rules + <strong>5 compiled ErgoTree AST rules (<code>ERGO-AST-001..005</code>)</strong>, new <code>audit-p2s &lt;addr&gt;</code> live bytecode capability profiler, SARIF 2.1.0, HTML/JSON reports, and 25 adversarial eUTXO mutators.</p>
-      <div class="codebox" id="cliSnippet">- uses: a-shannon/ergo-redteam-lab@v0.3.0  # or: java -jar ergo-redteam-lab-0.3.0.jar audit-p2s &lt;P2S&gt;</div>
+      <h2>2. Drop-In ErgoScript + Bytecode AST + Live Mainnet Auditor (<code>ergo-redteam-lab</code> v0.4.0)</h2>
+      <p><strong>1-Line GitHub Action</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.4.0</code>) + fat JAR (~2s in CI): <strong>18 rules</strong> (10 source + 8 compiled AST), recursive <code>audit-dir</code> + <code>.ergoredteam.yml</code>, live read-only <code>audit-live &lt;boxId|P2S&gt;</code> calibrated across <strong>10 live Mainnet contracts (&gt; 962,000 ERG, 0 false-positive ERRORs)</strong>, SARIF 2.1.0 &amp; 25 mutators.</p>
+      <div class="codebox" id="cliSnippet">- uses: a-shannon/ergo-redteam-lab@v0.4.0  # or: java -jar ergo-redteam-lab-0.4.0.jar audit-live &lt;BOX_ID&gt; --network mainnet</div>
       <div class="actions">
         <button class="btn" onclick="copyText('cliSnippet', this)">Copy Action / CLI</button>
-        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.3.0" target="_blank" rel="noopener">Release v0.3.0 JAR</a>
+        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.4.0" target="_blank" rel="noopener">Release v0.4.0 JAR</a>
         <a class="btn sec" href="https://a-shannon.github.io/ergo-redteam-lab/" target="_blank" rel="noopener">Browser .es Auditor →</a>
       </div>
     </div>
@@ -108,20 +108,20 @@
 
   <!-- LIVE VERIFIED ON-CHAIN TESTNET PROOFS -->
   <section class="tool-card" style="margin-bottom:24px;border-color:rgba(34,197,94,0.55);">
-    <h2>3. Mined &amp; Confirmed On-Chain Ergo Testnet Proofs (11 / 11 Confirmed Across Blocks <code>#669,944</code>, <code>#669,946</code> &amp; <code>#670,037</code>!)</h2>
-    <p><strong>Block <code>#670,037</code> Post-Quantum Zero-Fork Milestone:</strong> consecutive real Blake2b-256 WOTS+ vault spends mined on live Ergo Testnet with <code>proofBytes = ""</code> (<strong>0 bytes Schnorr, zero <code>secp256k1</code>, zero consensus fork!</strong>, <code>1.15%–1.17%</code> block cost) — plus 8/8 confirmed Social Recovery, Daily Limit &amp; Atomic Swap proofs:</p>
+    <h2>3. Mined &amp; Confirmed On-Chain Ergo Testnet Proofs (17 / 17 Confirmed Across Blocks <code>#669,944</code>, <code>#669,946</code>, <code>#670,037</code> &amp; <code>#670,421</code>!)</h2>
+    <p>Four landmark zero-fork Sigma v6 (<code>treeVersion = 3</code>) protocol milestones proven live in mined Ergo Testnet blocks: <strong>0 B Schnorr Post-Quantum WOTS+</strong> (<code>#670,037</code>), <strong>Zero-SNARK 1-of-8 Gasless Ring eCash + Live Node Double-Spend Rejection</strong> (<code>#670,421</code>), <strong>Guardianless Bitcoin Mainnet SPV Relay <code>#0→#3</code> (0 B relay proof!)</strong> (<code>#670,421</code>), plus 8/8 confirmed PTLC, HTLC &amp; Smart-Wallet proofs:</p>
     <div class="actions" style="margin-bottom:8px;">
       <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/bb4162a3dee977eb3f9f9b6f4d5a9e11e8d8d342cc8b9e5fd878c2f98cf55675" target="_blank" rel="noopener">★ PQ WOTS+ Leaf #0 · 0 B Schnorr (#670,037) ↗</a>
       <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/ef77a6837eb867e6a2692314fcdd728799137c14b4b6dd6681aae3fe566c241b" target="_blank" rel="noopener">★ PQ WOTS+ Leaf #1 · 0 B Schnorr (#670,037) ↗</a>
-      <a class="btn" href="https://testnet.ergoplatform.com/en/transactions/ab2dba212b174aefcc46fc51fdfe2bf2b844fad8fd8c8504af374b2d30943351" target="_blank" rel="noopener">PQ Singleton Mint (#670,037) ↗</a>
+      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/999156e140b20b744254fa02ecb7e4c8d09f02fa0b7b42c6dddd0bf7060cd1a6" target="_blank" rel="noopener">★ 1-of-8 Ring eCash · 448 B / 0 SNARKs (#670,421) ↗</a>
+      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/5e99f88e1fdef99f91472868aca29741e8c0b5a1f7b7e4ee6696ec225a9cd1bb" target="_blank" rel="noopener">★ BTC Mainnet SPV #1–#3 · 0 B Proof (#670,421) ↗</a>
     </div>
     <div class="actions">
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/e48e58c35974118c7547107baa0e3512d96f18614b94960792c58e6f1577daaa" target="_blank" rel="noopener">83 B Zero-Hash PTLC (#669,944) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/7113d7577681599ea230a966dc33268e243b793f228d76b0b67a9a52a59ec6c0" target="_blank" rel="noopener">0-Sig HTLC Relay 0 B (#669,944) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c" target="_blank" rel="noopener">DailyLimit Hot Spend (#669,944) ↗</a>
-      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/5ae4958b2cc07ef546a19a7575d0119438ba98fff2630d5f0882fbb469fb5f04" target="_blank" rel="noopener">DailyLimit Cold Sweep (#669,944) ↗</a>
-      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/3ba500b60d1addbc43f5fb472752aa19e9ae1a2e13f6feeedeb8c8caf9c1c1c1" target="_blank" rel="noopener">2-of-3 Recovery Init (#669,946) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/37d36d21d4f0164ce30aa76206242c685f68674dc5699497bf952f7aae9ef24d" target="_blank" rel="noopener">1-Block Owner Veto (#669,946) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/cbc8c07a7ef35413693be4932dc2244aeb3c523c442e27a3824bd880c37de220" target="_blank" rel="noopener">BTC SPV EIP-39 Top-Up (#670,421) ↗</a>
     </div>
   </section>
 
@@ -146,13 +146,13 @@ const LABS = [
     meta: 'Block #670,037 Mined · 0 B Schnorr · 1,380 B L1-128 Vault · Live Nautilus Tab 7'
   },
   {
-    name: 'Ergo Red-Team Lab (v0.3.0)',
+    name: 'Ergo Red-Team Lab (v0.4.0)',
     repo: 'ergo-redteam-lab',
     cat: 'DAO, Trust & Security',
-    liveTag: '1-LINE ACTION + AST/P2S',
+    liveTag: '1-LINE ACTION + LIVE MAINNET',
     parity: '6/6 exact',
-    desc: '1-Line GitHub Action + ErgoScript & compiled ErgoTree AST auditor (10 ERGO-SEC + 5 ERGO-AST rules, audit-p2s <addr> bytecode capability profiler, SARIF 2.1.0) + browser auditor + 25-mutator eUTXO adversarial fuzzer.',
-    meta: 'uses: a-shannon/ergo-redteam-lab@v0.3.0 · audit-p2s · 15 Rules · 25 Mutators'
+    desc: '1-Line GitHub Action + 18-rule Source & Compiled AST Auditor (audit-dir + .ergoredteam.yml + read-only audit-live Mainnet/Testnet boxId/P2S inspector calibrated across 10 live Mainnet contracts with 0 false-positive ERRORs) + 25-mutator fuzzer.',
+    meta: 'uses: a-shannon/ergo-redteam-lab@v0.4.0 · audit-live · 18 Rules · 10/10 Mainnet'
   },
   {
     name: 'Ergo Social Recovery',
@@ -176,9 +176,10 @@ const LABS = [
     name: 'Ergo Bitcoin SPV Relay',
     repo: 'ergo-bitcoin-spv',
     cat: 'Bridges & Oracles',
+    liveTag: 'MINED BTC #0→#3 (#670,421)',
     parity: '2/2 exact',
-    desc: 'Guardianless on-chain Bitcoin SPV Header Relay verifying real Bitcoin Mainnet Blocks #0–#3 (double-SHA256 PoW, exact 256-bit chainwork, MedianTimePast, AvlTree fork reorgs) + zero-guard BTC→ERG Escrow with CVE-2017-12842 paired coinbase defense.',
-    meta: 'Relay: 0.36% block (3 Mainnet blks) · Escrow: 0.33% · 0 Bridge Guards'
+    desc: 'Guardianless on-chain Bitcoin SPV Header Relay — MINED LIVE in Ergo Testnet Block #670,421 verifying real Bitcoin Mainnet Blocks #0–#3 with 0 B relay proof (0.36% block cost, 0 bridge guards) + zero-guard BTC→ERG Escrow.',
+    meta: 'Block #670,421 Mined · 0 B Relay Proof · Real BTC #0–#3 · 0 Bridge Guards'
   },
   {
     name: 'Ergo Sigma Arena',
@@ -192,9 +193,10 @@ const LABS = [
     name: 'Ergo Private eCash',
     repo: 'ergo-private-ecash',
     cat: 'Privacy & Custody',
+    liveTag: 'MINED 1-OF-8 RING (#670,421)',
     parity: '2/2 exact',
-    desc: 'Monero-style Linkable Ring Signatures natively on Ergo L1 with zero SNARKs: atLeast(1, ring.map(proveDHTuple(G, H_nums, pk, I))) + InsertOnly AvlTree (0x01) key-image nullifiers + gasless Anonymous AI Agent API Vouchers with R4 invoice receipts.',
-    meta: '1-of-8 Anon Withdraw: 448 B proof (0.62%) · AI Voucher: 224 B (0.34%)'
+    desc: 'Monero-style Linkable Ring Signatures natively on Ergo L1 with ZERO SNARKs — MINED LIVE in Ergo Testnet Block #670,421 (448 B 1-of-8 gasless withdrawal + InsertOnly AVL+ nullifier + live node HTTP 400 double-spend rejection)!',
+    meta: 'Block #670,421 Mined · 448 B 1-of-8 Ring (0.62%) · Live Double-Spend Blocked'
   },
   {
     name: 'Ergo Header Primitives',
@@ -302,7 +304,7 @@ const LABS = [
   }
 ];
 
-const CATS = ['All (20)', 'Live Testnet & Tools (4)', 'DeFi & Markets', 'Privacy & Custody', 'DAO, Trust & Security', 'Bridges & Oracles'];
+const CATS = ['All (20)', 'Live Testnet & Tools (6)', 'DeFi & Markets', 'Privacy & Custody', 'DAO, Trust & Security', 'Bridges & Oracles'];
 let curCat = 'All (20)';
 
 function copyText(id, btn) {
@@ -319,7 +321,7 @@ function render() {
   ).join('');
   const list = curCat === 'All (20)'
     ? LABS
-    : (curCat === 'Live Testnet & Tools (4)' ? LABS.filter(l => Boolean(l.liveTag)) : LABS.filter(l => l.cat === curCat));
+    : (curCat === 'Live Testnet & Tools (6)' ? LABS.filter(l => Boolean(l.liveTag)) : LABS.filter(l => l.cat === curCat));
   document.getElementById('grid').innerHTML = list.map(l => `
     <article class="card ${l.liveTag ? 'featured' : ''}">
       <div>
