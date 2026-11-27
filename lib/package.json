@@ -1,0 +1,37 @@
+{
+  "name": "@a-shannon/ergo-testnet-kit",
+  "version": "1.3.0",
+  "description": "Zero-dependency Pure-JS & TypeScript Ergo Sigma v6 + Nautilus EIP-12 Testnet Kit (14/14 Scala 6.0.3 parity).",
+  "license": "MIT",
+  "author": "A. Shannon",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/a-shannon/a-shannon.github.io.git"
+  },
+  "homepage": "https://a-shannon.github.io/",
+  "main": "./ergo-testnet-kit.js",
+  "module": "./ergo-testnet-kit.mjs",
+  "types": "./ergo-testnet-kit.d.ts",
+  "exports": {
+    ".": {
+      "types": "./ergo-testnet-kit.d.ts",
+      "import": "./ergo-testnet-kit.mjs",
+      "require": "./ergo-testnet-kit.js"
+    }
+  },
+  "files": [
+    "ergo-testnet-kit.js",
+    "ergo-testnet-kit.mjs",
+    "ergo-testnet-kit.d.ts",
+    "package.json"
+  ],
+  "keywords": [
+    "ergo",
+    "sigmastate",
+    "sigma-v6",
+    "eip-12",
+    "nautilus",
+    "utxo",
+    "testnet"
+  ]
+}

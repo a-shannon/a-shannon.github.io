@@ -84,23 +84,23 @@
   <!-- DROP-IN REUSABLE TOOLING SECTION -->
   <section class="toolkit">
     <div class="tool-card">
-      <h2>1. Drop-In Pure-JS Ergo Testnet &amp; Nautilus Kit (<code>ergo-testnet-kit.js</code> v1.2.0)</h2>
-      <p>Zero dependencies. RFC 7693 Blake2b-256, Base58Check P2PK/P2S, Sigma v6 <code>ValueSerializer</code> (<strong>14/14 byte-for-byte vs Scala <code>6.0.3</code></strong>), smart multi-endpoint <code>fetchBestNetworkState</code> failover + stale-indexer detection, and <strong>1-click P2S Lock / Spend / Sweep / Veto / 0-Sig Finalize / Claim / Refund</strong> EIP-12 builders verified against Scala <code>SigmaPropVerifier</code>!</p>
-      <div class="codebox" id="cdnSnippet">&lt;script src="https://a-shannon.github.io/lib/ergo-testnet-kit.js"&gt;&lt;/script&gt;</div>
+      <h2>1. Drop-In Pure-JS / TypeScript / ESM Ergo Testnet Kit (<code>ergo-testnet-kit</code> v1.3.0)</h2>
+      <p>Zero dependencies. Ships UMD <code>.js</code>, native ES Module <strong><code>.mjs</code></strong>, full TypeScript <strong><code>.d.ts</code></strong> &amp; <code>package.json</code>! RFC 7693 Blake2b-256, Sigma v6 <code>ValueSerializer</code> (<strong>14/14 vs Scala <code>6.0.3</code></strong>), auto-failover + stale-indexer alert, and 1-click Nautilus EIP-12 builders.</p>
+      <div class="codebox" id="cdnSnippet">import { Sigma, fetchBestNetworkState, connectNautilus } from "https://a-shannon.github.io/lib/ergo-testnet-kit.mjs";</div>
       <div class="actions">
-        <button class="btn ok" onclick="copyText('cdnSnippet', this)">Copy &lt;script&gt; Tag</button>
-        <a class="btn sec" href="https://github.com/a-shannon/a-shannon.github.io/releases/tag/v1.2.0" target="_blank" rel="noopener">Release v1.2.0</a>
+        <button class="btn ok" onclick="copyText('cdnSnippet', this)">Copy ESM Import</button>
+        <a class="btn sec" href="https://github.com/a-shannon/a-shannon.github.io/releases/tag/v1.3.0" target="_blank" rel="noopener">Release v1.3.0 (.js/.mjs/.d.ts)</a>
         <a class="btn sec" href="https://a-shannon.github.io/ergo-social-recovery/" target="_blank" rel="noopener">Try Live Mini-dApp →</a>
       </div>
     </div>
 
     <div class="tool-card">
-      <h2>2. Drop-In ErgoScript + Bytecode AST + Live Mainnet Auditor (<code>ergo-redteam-lab</code> v0.4.0)</h2>
-      <p><strong>1-Line GitHub Action</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.4.0</code>) + fat JAR (~2s in CI): <strong>18 rules</strong> (10 source + 8 compiled AST), recursive <code>audit-dir</code> + <code>.ergoredteam.yml</code>, live read-only <code>audit-live &lt;boxId|P2S&gt;</code> calibrated across <strong>10 live Mainnet contracts (&gt; 962,000 ERG, 0 false-positive ERRORs)</strong>, SARIF 2.1.0 &amp; 25 mutators.</p>
-      <div class="codebox" id="cliSnippet">- uses: a-shannon/ergo-redteam-lab@v0.4.0  # or: java -jar ergo-redteam-lab-0.4.0.jar audit-live &lt;BOX_ID&gt; --network mainnet</div>
+      <h2>2. ErgoScript + Bytecode AST + Live Mainnet Auditor &amp; <code>init-fuzz</code> (<code>ergo-redteam-lab</code> v0.5.0)</h2>
+      <p><strong>1-Line GitHub Action</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.5.0</code>) + fat JAR (~2s in CI): <strong>18 rules</strong>, recursive <code>audit-dir</code>, live read-only <code>audit-live</code> (<strong>10/10 Mainnet P2S calibrated, 0 FP ERRORs</strong>), AND new <strong><code>init-fuzz &lt;contract.es&gt;</code></strong> auto-generating a 25-mutator ScalaTest harness for any external contract!</p>
+      <div class="codebox" id="cliSnippet">java -jar ergo-redteam-lab-0.5.0.jar init-fuzz contracts/my_vault.es  # or: audit-live &lt;BOX_ID&gt; --network mainnet</div>
       <div class="actions">
-        <button class="btn" onclick="copyText('cliSnippet', this)">Copy Action / CLI</button>
-        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.4.0" target="_blank" rel="noopener">Release v0.4.0 JAR</a>
+        <button class="btn" onclick="copyText('cliSnippet', this)">Copy CLI Command</button>
+        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.5.0" target="_blank" rel="noopener">Release v0.5.0 JAR</a>
         <a class="btn sec" href="https://a-shannon.github.io/ergo-redteam-lab/" target="_blank" rel="noopener">Browser .es Auditor →</a>
       </div>
     </div>
@@ -108,20 +108,20 @@
 
   <!-- LIVE VERIFIED ON-CHAIN TESTNET PROOFS -->
   <section class="tool-card" style="margin-bottom:24px;border-color:rgba(34,197,94,0.55);">
-    <h2>3. Mined &amp; Confirmed On-Chain Ergo Testnet Proofs (17 / 17 Confirmed Across Blocks <code>#669,944</code>, <code>#669,946</code>, <code>#670,037</code> &amp; <code>#670,421</code>!)</h2>
-    <p>Four landmark zero-fork Sigma v6 (<code>treeVersion = 3</code>) protocol milestones proven live in mined Ergo Testnet blocks: <strong>0 B Schnorr Post-Quantum WOTS+</strong> (<code>#670,037</code>), <strong>Zero-SNARK 1-of-8 Gasless Ring eCash + Live Node Double-Spend Rejection</strong> (<code>#670,421</code>), <strong>Guardianless Bitcoin Mainnet SPV Relay <code>#0→#3</code> (0 B relay proof!)</strong> (<code>#670,421</code>), plus 8/8 confirmed PTLC, HTLC &amp; Smart-Wallet proofs:</p>
+    <h2>3. Mined &amp; Confirmed On-Chain Ergo Testnet Proofs (20 / 20 Confirmed Across Blocks <code>#669,944</code>, <code>#669,946</code>, <code>#670,037</code>, <code>#670,421</code> &amp; <code>#670,503</code>!)</h2>
+    <p>Five landmark zero-fork Sigma v6 (<code>treeVersion = 3</code>) protocol milestones proven live in mined Ergo Testnet blocks — culminating in <strong>Block <code>#670,503</code>: the First Bitcoin Transaction in History (Satoshi → Hal Finney, 10 BTC, BTC #170) cryptographically verified &amp; settled via <code>CONTEXT.dataInputs(0)</code> with <code>0 B</code> escrow proof and 0 bridge guards!</strong></p>
     <div class="actions" style="margin-bottom:8px;">
+      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/b01ab531af5d710d1402daa6901ad450929366bcf0cecbb52848d9460402ef4a" target="_blank" rel="noopener">★ Satoshi→Hal Finney BTC #170 Escrow · 0 B (#670,503) ↗</a>
       <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/bb4162a3dee977eb3f9f9b6f4d5a9e11e8d8d342cc8b9e5fd878c2f98cf55675" target="_blank" rel="noopener">★ PQ WOTS+ Leaf #0 · 0 B Schnorr (#670,037) ↗</a>
-      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/ef77a6837eb867e6a2692314fcdd728799137c14b4b6dd6681aae3fe566c241b" target="_blank" rel="noopener">★ PQ WOTS+ Leaf #1 · 0 B Schnorr (#670,037) ↗</a>
       <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/999156e140b20b744254fa02ecb7e4c8d09f02fa0b7b42c6dddd0bf7060cd1a6" target="_blank" rel="noopener">★ 1-of-8 Ring eCash · 448 B / 0 SNARKs (#670,421) ↗</a>
-      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/5e99f88e1fdef99f91472868aca29741e8c0b5a1f7b7e4ee6696ec225a9cd1bb" target="_blank" rel="noopener">★ BTC Mainnet SPV #1–#3 · 0 B Proof (#670,421) ↗</a>
+      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/5e99f88e1fdef99f91472868aca29741e8c0b5a1f7b7e4ee6696ec225a9cd1bb" target="_blank" rel="noopener">★ BTC Mainnet SPV #0→#3 · 0 B Proof (#670,421) ↗</a>
     </div>
     <div class="actions">
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/d6c940b185f57c10c766fb6a69bf5b87c5646cb63b13b0e5c3ad931ecbbdaa0e" target="_blank" rel="noopener">BTC #170–#172 Relay (#670,503) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/ef77a6837eb867e6a2692314fcdd728799137c14b4b6dd6681aae3fe566c241b" target="_blank" rel="noopener">PQ WOTS+ Leaf #1 · 0 B (#670,037) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/e48e58c35974118c7547107baa0e3512d96f18614b94960792c58e6f1577daaa" target="_blank" rel="noopener">83 B Zero-Hash PTLC (#669,944) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/7113d7577681599ea230a966dc33268e243b793f228d76b0b67a9a52a59ec6c0" target="_blank" rel="noopener">0-Sig HTLC Relay 0 B (#669,944) ↗</a>
-      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c" target="_blank" rel="noopener">DailyLimit Hot Spend (#669,944) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/37d36d21d4f0164ce30aa76206242c685f68674dc5699497bf952f7aae9ef24d" target="_blank" rel="noopener">1-Block Owner Veto (#669,946) ↗</a>
-      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/cbc8c07a7ef35413693be4932dc2244aeb3c523c442e27a3824bd880c37de220" target="_blank" rel="noopener">BTC SPV EIP-39 Top-Up (#670,421) ↗</a>
     </div>
   </section>
 
@@ -146,13 +146,13 @@ const LABS = [
     meta: 'Block #670,037 Mined · 0 B Schnorr · 1,380 B L1-128 Vault · Live Nautilus Tab 7'
   },
   {
-    name: 'Ergo Red-Team Lab (v0.4.0)',
+    name: 'Ergo Red-Team Lab (v0.5.0)',
     repo: 'ergo-redteam-lab',
     cat: 'DAO, Trust & Security',
-    liveTag: '1-LINE ACTION + LIVE MAINNET',
+    liveTag: '1-LINE ACTION + INIT-FUZZ',
     parity: '6/6 exact',
-    desc: '1-Line GitHub Action + 18-rule Source & Compiled AST Auditor (audit-dir + .ergoredteam.yml + read-only audit-live Mainnet/Testnet boxId/P2S inspector calibrated across 10 live Mainnet contracts with 0 false-positive ERRORs) + 25-mutator fuzzer.',
-    meta: 'uses: a-shannon/ergo-redteam-lab@v0.4.0 · audit-live · 18 Rules · 10/10 Mainnet'
+    desc: '1-Line GitHub Action + 18-rule Source & Compiled AST Auditor (audit-dir, read-only audit-live calibrated across 10 live Mainnet contracts with 0 FP ERRORs) + new init-fuzz <contract.es> 25-mutator ScalaTest harness generator!',
+    meta: 'uses: a-shannon/ergo-redteam-lab@v0.5.0 · init-fuzz · audit-live · 18 Rules'
   },
   {
     name: 'Ergo Social Recovery',
@@ -176,10 +176,10 @@ const LABS = [
     name: 'Ergo Bitcoin SPV Relay',
     repo: 'ergo-bitcoin-spv',
     cat: 'Bridges & Oracles',
-    liveTag: 'MINED BTC #0→#3 (#670,421)',
+    liveTag: 'MINED SATOSHI #170 (#670,503)',
     parity: '2/2 exact',
-    desc: 'Guardianless on-chain Bitcoin SPV Header Relay — MINED LIVE in Ergo Testnet Block #670,421 verifying real Bitcoin Mainnet Blocks #0–#3 with 0 B relay proof (0.36% block cost, 0 bridge guards) + zero-guard BTC→ERG Escrow.',
-    meta: 'Block #670,421 Mined · 0 B Relay Proof · Real BTC #0–#3 · 0 Bridge Guards'
+    desc: 'Guardianless Bitcoin SPV Relay + Escrow — MINED LIVE in Blocks #670,421 & #670,503: verified the First Bitcoin Tx in History (Satoshi → Hal Finney, 10 BTC, BTC #170) via CONTEXT.dataInputs(0) with 0 B escrow proof & paired coinbase CVE-2017-12842 check!',
+    meta: 'Block #670,503 Mined · Satoshi→Hal #170 (0 B!) · 0 Bridge Guards'
   },
   {
     name: 'Ergo Sigma Arena',
