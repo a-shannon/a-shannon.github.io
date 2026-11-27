@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ergo Sigma v6 Labs — 15 Zero-Fork Interactive Protocols (50/50 Verified on ergo-6.0.3.jar)</title>
+  <title>Ergo Sigma v6 Labs — 18 Zero-Fork Interactive Protocols (56/56 Verified on ergo-6.0.3.jar)</title>
   <style>
     :root {
       --bg: #070b14; --panel: #0f172a; --panel2: #151f38; --border: #253459;
@@ -19,7 +19,7 @@
     .badge.green { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.45); }
     .badge.purple { background: rgba(168,85,247,0.16); color: #e9d5ff; border-color: rgba(168,85,247,0.45); }
     h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -0.025em; }
-    .sub { color: var(--muted); margin: 0; max-width: 880px; font-size: 15.5px; }
+    .sub { color: var(--muted); margin: 0; max-width: 900px; font-size: 15.5px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 22px; }
     .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .stat .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -54,18 +54,18 @@
   <div class="wrap">
     <div class="badges">
       <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
-      <span class="badge green">50 / 50 Contracts Verified Byte-for-Byte on ergo-6.0.3.jar</span>
+      <span class="badge green">56 / 56 Contracts Verified Byte-for-Byte on ergo-6.0.3.jar</span>
       <span class="badge purple">Zero Consensus Fork · Zero SNARKs · MIT Open Source</span>
     </div>
     <h1>Ergo Sigma v6 Interactive Protocol Labs</h1>
     <p class="sub">
-      Fifteen open-source reference repositories and live browser playgrounds showcasing what Ergo's eUTXO model executes natively today—post-quantum vaults, guardianless Bitcoin SPV, zero-SNARK Mental Poker, Linkable Ring Signatures, 25-mutator red-team fuzzing, oracle-free PoW derivatives, slashing oracles, anti-MEV batch DEXs, stealth payroll, quadratic DAOs, zero-callback flash-loan lending, revocable ZK identity, blind prediction markets, scriptless adaptor swaps, and unbypassable NFT royalties.
+      Eighteen open-source reference repositories and live browser playgrounds showcasing what Ergo's eUTXO model executes natively today—post-quantum vaults, guardianless Bitcoin SPV, zero-SNARK Mental Poker, Linkable Ring Signatures, 25-mutator red-team fuzzing, oracle-free PoW derivatives, slashing oracles, anti-MEV batch DEXs, stealth payroll, quadratic DAOs, flash-loan lending, revocable ZK identity, blind prediction markets, scriptless adaptor swaps, enforced NFT royalties, TWAP AMM + stop-loss orders, fair-clawback vesting, and soulbound reputation bonds.
     </p>
     <div class="stats">
-      <div class="stat"><div class="k">Public Repositories</div><div class="v">15 Suites</div><div class="s">All MIT · Green GitHub CI</div></div>
-      <div class="stat"><div class="k">Ergo v6 Node Parity</div><div class="v">50 / 50</div><div class="s">Exact match on ergo-6.0.3.jar</div></div>
-      <div class="stat"><div class="k">Interactive Playgrounds</div><div class="v">15 Live</div><div class="s">100% browser-native, zero backend</div></div>
-      <div class="stat"><div class="k">Typical Block Cost</div><div class="v">0.02%–1.2%</div><div class="s">Measured on sigma-state 6.0.3</div></div>
+      <div class="stat"><div class="k">Public Repositories</div><div class="v">18 Suites</div><div class="s">All MIT · Green GitHub CI</div></div>
+      <div class="stat"><div class="k">Ergo v6 Node Parity</div><div class="v">56 / 56</div><div class="s">Exact match on ergo-6.0.3.jar</div></div>
+      <div class="stat"><div class="k">Interactive Playgrounds</div><div class="v">18 Live</div><div class="s">100% browser-native, zero backend</div></div>
+      <div class="stat"><div class="k">Typical Block Cost</div><div class="v">0.01%–1.2%</div><div class="s">Measured on sigma-state 6.0.3</div></div>
     </div>
   </div>
 </header>
@@ -100,7 +100,7 @@ const LABS = [
   {
     name: 'Ergo Sigma Arena',
     repo: 'ergo-sigma-arena',
-    cat: 'DAO, Games & Security',
+    cat: 'DAO, Trust & Security',
     parity: '3/3 exact',
     desc: 'Zero-SNARK cryptographic games & fair auctions: Dealerless Mental Poker via native proveDHTuple (88 B proof!), Sealed-Bid Vickrey Second-Price Auction (AvlTree 0x05), and Fog-of-War Battleship (RemoveOnly AvlTree 0x04) with anti-rage-quit timeout forfeits.',
     meta: 'CardDraw: 88 B proof (0.20%) · Vickrey: 0.02% · Battleship: 0.05%'
@@ -116,7 +116,7 @@ const LABS = [
   {
     name: 'Ergo Red-Team Lab',
     repo: 'ergo-redteam-lab',
-    cat: 'DAO, Games & Security',
+    cat: 'DAO, Trust & Security',
     parity: '6/6 exact',
     desc: 'Reusable 25-mutator eUTXO adversarial transaction fuzzer on sigma-state 6.0.3 (Double-Satisfaction clone, AvlTree flag downgrade, rent backdating, oracle spoof, trailing witness bytes, 1-nanoERG skim) + 6 interactive Vulnerable-vs-Hardened CTF challenges.',
     meta: '25 Real Mutators · 6/6 Vulnerable Auto-Broken · 6/6 Hardened = 100%'
@@ -156,7 +156,7 @@ const LABS = [
   {
     name: 'Ergo Quadratic DAO',
     repo: 'ergo-quadratic-dao',
-    cat: 'DAO, Games & Security',
+    cat: 'DAO, Trust & Security',
     parity: '2/2 exact',
     desc: 'Anti-plutocracy Quadratic Funding Grants with O(1) exact integer-square-root verification + InsertOnly AVL+ Sybil deduplication (10 grassroots donors out-match 1 equal-capital whale by 10×) + flash-loan-proof Conviction Voting treasury vault.',
     meta: 'QuadraticGrant: 10× match (0.03%) · Conviction Execute: 0.02% (0 sigs)'
@@ -200,17 +200,41 @@ const LABS = [
     parity: '2/2 exact',
     desc: 'Self-propagating EnforcedRoyaltyEscrow NFT covenant impossible for zero-royalty marketplaces to strip (5% sale cut + 0.1 ERG anti-wash P2P floor) + safe pull-based RecurringSubscriptionVault with zero unlimited wallet approvals.',
     meta: '0-Sig Royalty Sale: 0.04% · 0-Sig Monthly SaaS Pull: 0.02% (0 dust)'
+  },
+  {
+    name: 'Ergo DEX AMM',
+    repo: 'ergo-dex-amm',
+    cat: 'DeFi & Markets',
+    parity: '2/2 exact',
+    desc: 'Exact BigInt Constant-Product x·y=k AMM with 0.3% LP fees, proportional LP mint/burn, and a built-in manipulation-resistant cumulative TWAP accumulator + non-custodial AutoStopLossOrder triggered permissionlessly via CONTEXT.dataInputs(0).',
+    meta: 'Swap + TWAP: 0.03% · 0-Sig Stop-Loss Crash Trigger: 0.02% (0 sigs)'
+  },
+  {
+    name: 'Ergo Token Vesting',
+    repo: 'ergo-token-vesting',
+    cat: 'DAO, Trust & Security',
+    parity: '2/2 exact',
+    desc: 'Hard-cliff + linear native token vesting covenant with Fair DAO Clawback (forces 100% of already-earned tokens to beneficiary on termination!) + 2-of-3 committee MilestoneGrantEscrow with 0-sig abandoned grant recovery.',
+    meta: 'Fair DAO Clawback: 0.06% · 0-Sig Abandoned Grant Recovery: 0.01%'
+  },
+  {
+    name: 'Ergo Reputation Bonds',
+    repo: 'ergo-reputation-bonds',
+    cat: 'DAO, Trust & Security',
+    parity: '2/2 exact',
+    desc: 'Consensus non-transferable SoulboundReputationVault (SBT) with InsertOnly AVL+ anti-replay job attestations & Right-to-be-Forgotten holder self-burn + anti-ghosting FreelanceMilestoneEscrow with 0-sig optimistic auto-release & 2-of-3 arbiters.',
+    meta: 'SBT Attest: 427 B (0.07%) · 0-Sig Anti-Ghost Auto-Release: 0.02%'
   }
 ];
 
-const CATS = ['All (15)', 'Privacy & Crypto', 'DeFi & Markets', 'Bridges & Oracles', 'DAO, Games & Security'];
-let curCat = 'All (15)';
+const CATS = ['All (18)', 'DeFi & Markets', 'DAO, Trust & Security', 'Privacy & Crypto', 'Bridges & Oracles'];
+let curCat = 'All (18)';
 
 function render() {
   document.getElementById('filters').innerHTML = CATS.map(c =>
     `<button class="fbtn ${c === curCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
   ).join('');
-  const list = curCat === 'All (15)' ? LABS : LABS.filter(l => l.cat === curCat);
+  const list = curCat === 'All (18)' ? LABS : LABS.filter(l => l.cat === curCat);
   document.getElementById('grid').innerHTML = list.map(l => `
     <article class="card">
       <div>
