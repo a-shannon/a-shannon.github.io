@@ -2,7 +2,7 @@
 
 Live Interactive Showcase Portal: **https://a-shannon.github.io/**
 
-Eighteen open-source MIT reference repositories exploring Ergo Sigma v6 (`treeVersion = 3`) L1 primitives—**56 / 56 contracts verified 100% byte-for-byte against official `ergo-6.0.3.jar`**, green GitHub Actions CI, and 18 live interactive browser playgrounds:
+Twenty open-source MIT reference repositories exploring Ergo Sigma v6 (`treeVersion = 3`) L1 primitives—**60 / 60 contracts verified 100% byte-for-byte against official `ergo-6.0.3.jar`**, green GitHub Actions CI, and 20 live interactive browser playgrounds:
 
 1. **[Ergo Quantum Vault](https://a-shannon.github.io/ergo-quantum-vault/)** ([repo](https://github.com/a-shannon/ergo-quantum-vault)) — 10 zero-fork post-quantum custody, DAO, Eltoo, Inheritance & FROST architectures + pure-JS browser Tx SDK (`16/16` parity).
 2. **[Ergo Bitcoin SPV](https://a-shannon.github.io/ergo-bitcoin-spv/)** ([repo](https://github.com/a-shannon/ergo-bitcoin-spv)) — Guardianless on-chain Bitcoin SPV Header Relay + BTC→ERG atomic escrow (`2/2` parity).
@@ -22,5 +22,7 @@ Eighteen open-source MIT reference repositories exploring Ergo Sigma v6 (`treeVe
 16. **[Ergo DEX AMM](https://a-shannon.github.io/ergo-dex-amm/)** ([repo](https://github.com/a-shannon/ergo-dex-amm)) — Exact `x·y=k` AMM with built-in manipulation-resistant cumulative TWAP accumulator + 0-sig `dataInputs(0)` AutoStopLossOrder (`2/2` parity).
 17. **[Ergo Token Vesting](https://a-shannon.github.io/ergo-token-vesting/)** ([repo](https://github.com/a-shannon/ergo-token-vesting)) — Cliff + linear native token vesting with fair earned-preserving DAO clawback + 2-of-3 committee milestone grant escrow (`2/2` parity).
 18. **[Ergo Reputation Bonds](https://a-shannon.github.io/ergo-reputation-bonds/)** ([repo](https://github.com/a-shannon/ergo-reputation-bonds)) — Non-transferable Soulbound Reputation Vault (`InsertOnly AVL+` + holder self-burn) + anti-ghosting freelance escrow (`2/2` parity).
+19. **[Ergo Perpetual Futures](https://a-shannon.github.io/ergo-perpetual-futures/)** ([repo](https://github.com/a-shannon/ergo-perpetual-futures)) — Zero-bad-debt 5× Long/Short leveraged perpetual margin positions with continuous block funding & 0-sig liquidation + 0-sig cash-settled European Call/Put options (`2/2` parity).
+20. **[Ergo Social Recovery](https://a-shannon.github.io/ergo-social-recovery/)** ([repo](https://github.com/a-shannon/ergo-social-recovery)) — Seedless 2-of-3 time-locked guardian social-recovery smart wallet with 1-block owner veto + rolling 24h daily-limited hot/AI-agent vault (`2/2` parity).
 
 > **Scope:** Open-source MIT reference implementations, executable `sigma-state 6.0.3` test suites, and educational labs—not externally audited or deployed with live mainnet funds.
