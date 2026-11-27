@@ -84,37 +84,42 @@
   <!-- DROP-IN REUSABLE TOOLING SECTION -->
   <section class="toolkit">
     <div class="tool-card">
-      <h2>1. Drop-In Pure-JS Ergo Testnet &amp; Nautilus Kit (<code>ergo-testnet-kit.js</code> v1.1.0)</h2>
-      <p>Zero dependencies. RFC 7693 Blake2b-256, Base58Check P2PK/P2S, Sigma v6 <code>ValueSerializer</code> encoders &amp; decoders (<strong>14/14 byte-for-byte vs Scala <code>6.0.3</code></strong>), live Explorer/Node client, and <strong>1-click P2S Lock / Spend / Sweep / Veto / Claim / Refund</strong> EIP-12 builders verified against Scala <code>SigmaPropVerifier</code>!</p>
+      <h2>1. Drop-In Pure-JS Ergo Testnet &amp; Nautilus Kit (<code>ergo-testnet-kit.js</code> v1.2.0)</h2>
+      <p>Zero dependencies. RFC 7693 Blake2b-256, Base58Check P2PK/P2S, Sigma v6 <code>ValueSerializer</code> (<strong>14/14 byte-for-byte vs Scala <code>6.0.3</code></strong>), smart multi-endpoint <code>fetchBestNetworkState</code> failover + stale-indexer detection, and <strong>1-click P2S Lock / Spend / Sweep / Veto / 0-Sig Finalize / Claim / Refund</strong> EIP-12 builders verified against Scala <code>SigmaPropVerifier</code>!</p>
       <div class="codebox" id="cdnSnippet">&lt;script src="https://a-shannon.github.io/lib/ergo-testnet-kit.js"&gt;&lt;/script&gt;</div>
       <div class="actions">
         <button class="btn ok" onclick="copyText('cdnSnippet', this)">Copy &lt;script&gt; Tag</button>
-        <a class="btn sec" href="https://github.com/a-shannon/a-shannon.github.io/releases/tag/v1.1.0" target="_blank" rel="noopener">Release v1.1.0</a>
-        <a class="btn sec" href="https://a-shannon.github.io/ergo-social-recovery/" target="_blank" rel="noopener">Try Live on Testnet →</a>
+        <a class="btn sec" href="https://github.com/a-shannon/a-shannon.github.io/releases/tag/v1.2.0" target="_blank" rel="noopener">Release v1.2.0</a>
+        <a class="btn sec" href="https://a-shannon.github.io/ergo-social-recovery/" target="_blank" rel="noopener">Try Live Mini-dApp →</a>
       </div>
     </div>
 
     <div class="tool-card">
-      <h2>2. Drop-In ErgoScript Audit CLI &amp; GitHub Code Scanning SARIF (<code>ergo-redteam-lab</code> v0.2.0)</h2>
-      <p>Standalone prebuilt <strong>fat JAR (zero <code>sbt</code> required, ~2s in CI!)</strong>: runs 10 high-signal eUTXO static rules (<code>ERGO-SEC-001..010</code>), compiles on Sigma v6, and outputs GitHub Security <strong>SARIF 2.1.0</strong>, JSON, or HTML reports alongside 25 adversarial transaction mutators.</p>
-      <div class="codebox" id="cliSnippet">java -jar ergo-redteam-lab-0.2.0.jar audit-file your_contract.es --sarif report.sarif --fail-on-error</div>
+      <h2>2. Drop-In ErgoScript + Bytecode AST Auditor &amp; 1-Line Action (<code>ergo-redteam-lab</code> v0.3.0)</h2>
+      <p><strong>1-Line GitHub Action</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.3.0</code>) + prebuilt fat JAR (~2s in CI): runs 10 source rules + <strong>5 compiled ErgoTree AST rules (<code>ERGO-AST-001..005</code>)</strong>, new <code>audit-p2s &lt;addr&gt;</code> live bytecode capability profiler, SARIF 2.1.0, HTML/JSON reports, and 25 adversarial eUTXO mutators.</p>
+      <div class="codebox" id="cliSnippet">- uses: a-shannon/ergo-redteam-lab@v0.3.0  # or: java -jar ergo-redteam-lab-0.3.0.jar audit-p2s &lt;P2S&gt;</div>
       <div class="actions">
-        <button class="btn" onclick="copyText('cliSnippet', this)">Copy CLI Command</button>
-        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.2.0" target="_blank" rel="noopener">Download v0.2.0 JAR</a>
+        <button class="btn" onclick="copyText('cliSnippet', this)">Copy Action / CLI</button>
+        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.3.0" target="_blank" rel="noopener">Release v0.3.0 JAR</a>
         <a class="btn sec" href="https://a-shannon.github.io/ergo-redteam-lab/" target="_blank" rel="noopener">Browser .es Auditor →</a>
       </div>
     </div>
   </section>
 
   <!-- LIVE VERIFIED ON-CHAIN TESTNET PROOFS -->
-  <section class="tool-card" style="margin-bottom:24px;border-color:rgba(34,197,94,0.5);">
-    <h2>3. Mined &amp; Confirmed On-Chain Ergo Testnet Proofs (Blocks <code>#669,944</code> &amp; <code>#669,946</code> · 8/8 Confirmed!)</h2>
-    <p>Every flagship Sigma v6 covenant was locked, spent, vetoed, and settled live in mined Ergo Testnet blocks (verified directly on active Testnet tip node <code>ergo-6.1.3</code> at blocks <code>#669,944</code> &amp; <code>#669,946</code>):</p>
+  <section class="tool-card" style="margin-bottom:24px;border-color:rgba(34,197,94,0.55);">
+    <h2>3. Mined &amp; Confirmed On-Chain Ergo Testnet Proofs (11 / 11 Confirmed Across Blocks <code>#669,944</code>, <code>#669,946</code> &amp; <code>#670,037</code>!)</h2>
+    <p><strong>Block <code>#670,037</code> Post-Quantum Zero-Fork Milestone:</strong> consecutive real Blake2b-256 WOTS+ vault spends mined on live Ergo Testnet with <code>proofBytes = ""</code> (<strong>0 bytes Schnorr, zero <code>secp256k1</code>, zero consensus fork!</strong>, <code>1.15%–1.17%</code> block cost) — plus 8/8 confirmed Social Recovery, Daily Limit &amp; Atomic Swap proofs:</p>
+    <div class="actions" style="margin-bottom:8px;">
+      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/bb4162a3dee977eb3f9f9b6f4d5a9e11e8d8d342cc8b9e5fd878c2f98cf55675" target="_blank" rel="noopener">★ PQ WOTS+ Leaf #0 · 0 B Schnorr (#670,037) ↗</a>
+      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/ef77a6837eb867e6a2692314fcdd728799137c14b4b6dd6681aae3fe566c241b" target="_blank" rel="noopener">★ PQ WOTS+ Leaf #1 · 0 B Schnorr (#670,037) ↗</a>
+      <a class="btn" href="https://testnet.ergoplatform.com/en/transactions/ab2dba212b174aefcc46fc51fdfe2bf2b844fad8fd8c8504af374b2d30943351" target="_blank" rel="noopener">PQ Singleton Mint (#670,037) ↗</a>
+    </div>
     <div class="actions">
-      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/e48e58c35974118c7547107baa0e3512d96f18614b94960792c58e6f1577daaa" target="_blank" rel="noopener">83 B Zero-Hash PTLC (#669,944) ↗</a>
-      <a class="btn ok" href="https://testnet.ergoplatform.com/en/transactions/7113d7577681599ea230a966dc33268e243b793f228d76b0b67a9a52a59ec6c0" target="_blank" rel="noopener">0-Sig HTLC Relay 0 B (#669,944) ↗</a>
-      <a class="btn" href="https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c" target="_blank" rel="noopener">DailyLimit Hot Spend (#669,944) ↗</a>
-      <a class="btn" href="https://testnet.ergoplatform.com/en/transactions/5ae4958b2cc07ef546a19a7575d0119438ba98fff2630d5f0882fbb469fb5f04" target="_blank" rel="noopener">DailyLimit Cold Sweep (#669,944) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/e48e58c35974118c7547107baa0e3512d96f18614b94960792c58e6f1577daaa" target="_blank" rel="noopener">83 B Zero-Hash PTLC (#669,944) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/7113d7577681599ea230a966dc33268e243b793f228d76b0b67a9a52a59ec6c0" target="_blank" rel="noopener">0-Sig HTLC Relay 0 B (#669,944) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c" target="_blank" rel="noopener">DailyLimit Hot Spend (#669,944) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/5ae4958b2cc07ef546a19a7575d0119438ba98fff2630d5f0882fbb469fb5f04" target="_blank" rel="noopener">DailyLimit Cold Sweep (#669,944) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/3ba500b60d1addbc43f5fb472752aa19e9ae1a2e13f6feeedeb8c8caf9c1c1c1" target="_blank" rel="noopener">2-of-3 Recovery Init (#669,946) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/37d36d21d4f0164ce30aa76206242c685f68674dc5699497bf952f7aae9ef24d" target="_blank" rel="noopener">1-Block Owner Veto (#669,946) ↗</a>
     </div>
@@ -135,19 +140,19 @@ const LABS = [
     name: 'Ergo Quantum Vault',
     repo: 'ergo-quantum-vault',
     cat: 'Privacy & Custody',
-    liveTag: 'LIVE TESTNET + NAUTILUS',
+    liveTag: 'MINED 0-SCHNORR PQ PROOF',
     parity: '16/16 exact',
-    desc: '10 zero-fork post-quantum architectures (Multi-Device Hash Vault, Dynamic Unlimited DAO, Eltoo Payment Channel, Inheritance Vault, 3-of-5 Bridge Guard + Factoring-Free BIP-340 FROST) plus a Pure-JS Browser Tx SDK connected to live Ergo Testnet height & Nautilus EIP-12.',
-    meta: '560 B L1-128 WOTS+ sig · 0.02%–3.54% block · Live Testnet + Nautilus Tab 7'
+    desc: '10 zero-fork post-quantum architectures + Pure-JS Browser Tx SDK — now proven LIVE ON-CHAIN in Ergo Testnet Block #670,037 with 2 consecutive pure Blake2b-256 WOTS+ spends (proofBytes = 0 B, zero secp256k1, 1.15%–1.17% block cost)!',
+    meta: 'Block #670,037 Mined · 0 B Schnorr · 1,380 B L1-128 Vault · Live Nautilus Tab 7'
   },
   {
-    name: 'Ergo Red-Team Lab (v0.2.0)',
+    name: 'Ergo Red-Team Lab (v0.3.0)',
     repo: 'ergo-redteam-lab',
     cat: 'DAO, Trust & Security',
-    liveTag: 'DROP-IN AUDIT CLI + SARIF',
+    liveTag: '1-LINE ACTION + AST/P2S',
     parity: '6/6 exact',
-    desc: 'Drop-in ErgoScript audit CLI (10 ERGO-SEC eUTXO static rules, SARIF 2.1.0 / JSON / HTML reports, GitHub Code Scanning CI workflow) + browser paste-any-.es auditor + 25-mutator eUTXO adversarial fuzzer & 6 CTF challenges.',
-    meta: 'audit-file CLI · SARIF 2.1.0 · 10 ERGO-SEC Rules · 25 Real Mutators'
+    desc: '1-Line GitHub Action + ErgoScript & compiled ErgoTree AST auditor (10 ERGO-SEC + 5 ERGO-AST rules, audit-p2s <addr> bytecode capability profiler, SARIF 2.1.0) + browser auditor + 25-mutator eUTXO adversarial fuzzer.',
+    meta: 'uses: a-shannon/ergo-redteam-lab@v0.3.0 · audit-p2s · 15 Rules · 25 Mutators'
   },
   {
     name: 'Ergo Social Recovery',
@@ -337,14 +342,16 @@ function render() {
 function setCat(c) { curCat = c; render(); }
 render();
 
-// Live Ergo Testnet Height Ticker via ergo-testnet-kit.js:
+// Live Ergo Testnet Height Ticker via ergo-testnet-kit.js v1.2.0 (auto-failover):
 (async function syncHubTestnet() {
   if (!window.ErgoTestnetKit) return;
   try {
-    const st = await window.ErgoTestnetKit.fetchNetworkState();
+    const st = await window.ErgoTestnetKit.fetchBestNetworkState();
     document.getElementById('hubHeightVal').textContent = `#${st.height.toLocaleString()}`;
-    document.getElementById('hubHeightSub').textContent = `Live Testnet · blockVer ${st.blockVersion || 'v6'}`;
-    document.getElementById('hubLiveBadge').textContent = `LIVE Ergo Testnet #${st.height.toLocaleString()}`;
+    document.getElementById('hubHeightSub').textContent = st.isStale
+      ? `Explorer lagging ${st.lagMinutes}m · Local node supported`
+      : `Live Testnet (${st.source}) · blockVer ${st.blockVersion || 'v6'}`;
+    document.getElementById('hubLiveBadge').textContent = `LIVE Ergo Testnet #${st.height.toLocaleString()}${st.isStale ? ' (Indexer Lag)' : ''}`;
   } catch (_) {
     document.getElementById('hubHeightVal').textContent = 'Testnet API';
     document.getElementById('hubLiveBadge').textContent = 'Ergo Testnet + Nautilus Ready';
