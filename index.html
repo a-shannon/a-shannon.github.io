@@ -84,24 +84,24 @@
   <!-- DROP-IN REUSABLE TOOLING SECTION -->
   <section class="toolkit">
     <div class="tool-card">
-      <h2>1. Drop-In Pure-JS Ergo Testnet &amp; Nautilus Kit (<code>ergo-testnet-kit.js</code>)</h2>
-      <p>Zero dependencies. Includes RFC 7693 Blake2b-256, exact Base58Check P2PK/P2S codecs, Sigma v6 <code>ValueSerializer</code> encoders (<strong>14/14 byte-for-byte verified vs Scala <code>sigma-state 6.0.3</code></strong>), live Testnet Explorer / Node REST client, and Nautilus EIP-12 with hard Mainnet safety block.</p>
+      <h2>1. Drop-In Pure-JS Ergo Testnet &amp; Nautilus Kit (<code>ergo-testnet-kit.js</code> v1.1.0)</h2>
+      <p>Zero dependencies. RFC 7693 Blake2b-256, Base58Check P2PK/P2S, Sigma v6 <code>ValueSerializer</code> encoders &amp; decoders (<strong>14/14 byte-for-byte vs Scala <code>6.0.3</code></strong>), live Explorer/Node client, and <strong>1-click P2S Lock / Spend / Sweep / Veto / Claim / Refund</strong> EIP-12 builders verified against Scala <code>SigmaPropVerifier</code>!</p>
       <div class="codebox" id="cdnSnippet">&lt;script src="https://a-shannon.github.io/lib/ergo-testnet-kit.js"&gt;&lt;/script&gt;</div>
       <div class="actions">
         <button class="btn ok" onclick="copyText('cdnSnippet', this)">Copy &lt;script&gt; Tag</button>
-        <a class="btn sec" href="./lib/ergo-testnet-kit.js" target="_blank" rel="noopener">View Source (18 KB)</a>
+        <a class="btn sec" href="https://github.com/a-shannon/a-shannon.github.io/releases/tag/v1.1.0" target="_blank" rel="noopener">Release v1.1.0</a>
         <a class="btn sec" href="https://a-shannon.github.io/ergo-social-recovery/" target="_blank" rel="noopener">Try Live on Testnet →</a>
       </div>
     </div>
 
     <div class="tool-card">
       <h2>2. Drop-In ErgoScript Audit CLI &amp; GitHub Code Scanning SARIF (<code>ergo-redteam-lab</code> v0.2.0)</h2>
-      <p>Audit any external <code>.es</code> contract in CI or in your browser: runs 10 high-signal eUTXO static rules (<code>ERGO-SEC-001..010</code>), compiles on Sigma v6, and outputs GitHub Security <strong>SARIF 2.1.0</strong>, JSON, or standalone HTML reports alongside 25 adversarial transaction mutators.</p>
-      <div class="codebox" id="cliSnippet">sbt "run audit-file your_contract.es --sarif report.sarif --fail-on-error"</div>
+      <p>Standalone prebuilt <strong>fat JAR (zero <code>sbt</code> required, ~2s in CI!)</strong>: runs 10 high-signal eUTXO static rules (<code>ERGO-SEC-001..010</code>), compiles on Sigma v6, and outputs GitHub Security <strong>SARIF 2.1.0</strong>, JSON, or HTML reports alongside 25 adversarial transaction mutators.</p>
+      <div class="codebox" id="cliSnippet">java -jar ergo-redteam-lab-0.2.0.jar audit-file your_contract.es --sarif report.sarif --fail-on-error</div>
       <div class="actions">
         <button class="btn" onclick="copyText('cliSnippet', this)">Copy CLI Command</button>
-        <a class="btn sec" href="https://a-shannon.github.io/ergo-redteam-lab/" target="_blank" rel="noopener">Open Browser .es Auditor →</a>
-        <a class="btn sec" href="https://github.com/a-shannon/ergo-redteam-lab/blob/main/examples/reusable-redteam-ci.yml" target="_blank" rel="noopener">GitHub CI YAML</a>
+        <a class="btn ok" href="https://github.com/a-shannon/ergo-redteam-lab/releases/tag/v0.2.0" target="_blank" rel="noopener">Download v0.2.0 JAR</a>
+        <a class="btn sec" href="https://a-shannon.github.io/ergo-redteam-lab/" target="_blank" rel="noopener">Browser .es Auditor →</a>
       </div>
     </div>
   </section>
