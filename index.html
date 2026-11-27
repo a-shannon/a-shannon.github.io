@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ergo Sigma v6 Labs — 20 Zero-Fork Interactive Protocols (60/60 Verified on ergo-6.0.3.jar)</title>
+  <title>Ergo Sigma v6 Labs — 20 Zero-Fork Protocols, Drop-In Audit CLI &amp; Live Testnet Kit</title>
   <style>
     :root {
       --bg: #070b14; --panel: #0f172a; --panel2: #151f38; --border: #253459;
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --violet: #a855f7; --orange: #f97316;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --violet: #a855f7; --orange: #f97316; --warn: #f59e0b;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
@@ -18,14 +18,20 @@
     .badge { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
     .badge.green { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.45); }
     .badge.purple { background: rgba(168,85,247,0.16); color: #e9d5ff; border-color: rgba(168,85,247,0.45); }
+    .badge.live { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.5); }
     h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -0.025em; }
-    .sub { color: var(--muted); margin: 0; max-width: 920px; font-size: 15.5px; }
+    .sub { color: var(--muted); margin: 0; max-width: 940px; font-size: 15.5px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 22px; }
     .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .stat .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .stat .v { font-size: 24px; font-weight: 800; color: #fff; margin-top: 2px; }
     .stat .s { font-size: 12px; color: #86efac; }
     main { max-width: 1180px; margin: 26px auto 56px; padding: 0 24px; }
+    .toolkit { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 26px; }
+    .tool-card { background: linear-gradient(180deg, rgba(18,34,64,0.96), var(--panel2)); border: 1px solid rgba(56,189,248,0.48); border-radius: 16px; padding: 18px 20px; }
+    .tool-card h2 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+    .tool-card p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+    .codebox { font-family: var(--mono); font-size: 12px; background: #060a13; border: 1px solid #1e2d4f; border-radius: 8px; padding: 9px 11px; color: #7dd3fc; overflow-x: auto; white-space: nowrap; margin-bottom: 10px; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .fbtn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .fbtn.active { background: var(--accent); color: #051324; border-color: var(--accent); }
@@ -35,16 +41,19 @@
       display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.14s, border-color 0.14s;
     }
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card.featured { border-color: rgba(245,158,11,0.52); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .cat { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #7dd3fc; }
+    .tag-live { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.45); }
     .parity { font-family: var(--mono); font-size: 11.5px; color: #86efac; font-weight: 700; }
     .card h2 { margin: 4px 0 8px; font-size: 19px; color: #fff; }
     .card p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
     .meta { font-family: var(--mono); font-size: 12px; color: #cbd5e1; background: #0a1020; border: 1px solid #1e2d4f; border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; background: var(--accent); color: #051324; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; background: var(--accent); color: #051324; border: none; cursor: pointer; }
     .btn:hover { filter: brightness(1.08); }
     .btn.sec { background: #1e2d4f; color: #e2e8f0; }
+    .btn.ok { background: var(--ok); color: #042410; }
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 22px; border-top: 1px solid var(--border); }
     a { color: var(--accent); }
   </style>
@@ -55,39 +64,94 @@
     <div class="badges">
       <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
       <span class="badge green">60 / 60 Contracts Verified Byte-for-Byte on ergo-6.0.3.jar</span>
-      <span class="badge purple">Zero Consensus Fork · Zero SNARKs · MIT Open Source</span>
+      <span class="badge live" id="hubLiveBadge">LIVE Ergo Testnet: Connecting…</span>
+      <span class="badge purple">Drop-In SARIF Audit CLI · Pure-JS Nautilus Kit · MIT</span>
     </div>
-    <h1>Ergo Sigma v6 Interactive Protocol Labs</h1>
+    <h1>Ergo Sigma v6 Interactive Protocol Labs &amp; Reusable Tooling</h1>
     <p class="sub">
-      Twenty open-source reference repositories and live browser playgrounds showcasing what Ergo's eUTXO model executes natively today—post-quantum vaults, guardianless Bitcoin SPV, zero-SNARK Mental Poker, Linkable Ring Signatures, 25-mutator red-team fuzzing, oracle-free PoW derivatives, slashing oracles, anti-MEV batch DEXs, stealth payroll, quadratic DAOs, flash-loan lending, revocable ZK identity, blind prediction markets, scriptless adaptor swaps, enforced NFT royalties, TWAP AMM + stop-loss orders, fair-clawback vesting, soulbound reputation bonds, leveraged perpetual futures, and seedless social-recovery smart wallets.
+      Twenty open-source MIT reference repositories, a drop-in <strong>ErgoScript Static + Red-Team Audit CLI (SARIF 2.1.0)</strong>, and a zero-dependency <strong>Ergo Testnet + Nautilus EIP-12 JS Kit</strong> (proven 14/14 byte-for-byte against Scala <code>sigma-state 6.0.3</code>)—connecting live flagship labs straight to real Ergo Testnet boxes!
     </p>
     <div class="stats">
       <div class="stat"><div class="k">Public Repositories</div><div class="v">20 Suites</div><div class="s">All MIT · Green GitHub CI</div></div>
       <div class="stat"><div class="k">Ergo v6 Node Parity</div><div class="v">60 / 60</div><div class="s">Exact match on ergo-6.0.3.jar</div></div>
-      <div class="stat"><div class="k">Interactive Playgrounds</div><div class="v">20 Live</div><div class="s">100% browser-native, zero backend</div></div>
-      <div class="stat"><div class="k">Typical Block Cost</div><div class="v">0.01%–1.2%</div><div class="s">Measured on sigma-state 6.0.3</div></div>
+      <div class="stat"><div class="k">Live Ergo Testnet</div><div class="v" id="hubHeightVal">Syncing…</div><div class="s" id="hubHeightSub">api-testnet.ergoplatform.com</div></div>
+      <div class="stat"><div class="k">Reusable Dev Tools</div><div class="v">SARIF + JS Kit</div><div class="s">10 Audit Rules · Nautilus EIP-12</div></div>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- DROP-IN REUSABLE TOOLING SECTION -->
+  <section class="toolkit">
+    <div class="tool-card">
+      <h2>1. Drop-In Pure-JS Ergo Testnet &amp; Nautilus Kit (<code>ergo-testnet-kit.js</code>)</h2>
+      <p>Zero dependencies. Includes RFC 7693 Blake2b-256, exact Base58Check P2PK/P2S codecs, Sigma v6 <code>ValueSerializer</code> encoders (<strong>14/14 byte-for-byte verified vs Scala <code>sigma-state 6.0.3</code></strong>), live Testnet Explorer / Node REST client, and Nautilus EIP-12 with hard Mainnet safety block.</p>
+      <div class="codebox" id="cdnSnippet">&lt;script src="https://a-shannon.github.io/lib/ergo-testnet-kit.js"&gt;&lt;/script&gt;</div>
+      <div class="actions">
+        <button class="btn ok" onclick="copyText('cdnSnippet', this)">Copy &lt;script&gt; Tag</button>
+        <a class="btn sec" href="./lib/ergo-testnet-kit.js" target="_blank" rel="noopener">View Source (18 KB)</a>
+        <a class="btn sec" href="https://a-shannon.github.io/ergo-social-recovery/" target="_blank" rel="noopener">Try Live on Testnet →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h2>2. Drop-In ErgoScript Audit CLI &amp; GitHub Code Scanning SARIF (<code>ergo-redteam-lab</code> v0.2.0)</h2>
+      <p>Audit any external <code>.es</code> contract in CI or in your browser: runs 10 high-signal eUTXO static rules (<code>ERGO-SEC-001..010</code>), compiles on Sigma v6, and outputs GitHub Security <strong>SARIF 2.1.0</strong>, JSON, or standalone HTML reports alongside 25 adversarial transaction mutators.</p>
+      <div class="codebox" id="cliSnippet">sbt "run audit-file your_contract.es --sarif report.sarif --fail-on-error"</div>
+      <div class="actions">
+        <button class="btn" onclick="copyText('cliSnippet', this)">Copy CLI Command</button>
+        <a class="btn sec" href="https://a-shannon.github.io/ergo-redteam-lab/" target="_blank" rel="noopener">Open Browser .es Auditor →</a>
+        <a class="btn sec" href="https://github.com/a-shannon/ergo-redteam-lab/blob/main/examples/reusable-redteam-ci.yml" target="_blank" rel="noopener">GitHub CI YAML</a>
+      </div>
+    </div>
+  </section>
+
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </main>
 
 <footer>
-  Open-Source Reference Specifications &amp; Interactive Labs · <a href="https://github.com/a-shannon">github.com/a-shannon</a> · MIT License · Reference implementations, not externally audited for live mainnet funds.
+  Open-Source Reference Specifications, Reusable Dev Tools &amp; Live Testnet Labs · <a href="https://github.com/a-shannon">github.com/a-shannon</a> · MIT License · Reference &amp; Testnet tooling (not externally audited for live mainnet funds).
 </footer>
 
+<script src="./lib/ergo-testnet-kit.js"></script>
 <script>
 const LABS = [
   {
     name: 'Ergo Quantum Vault',
     repo: 'ergo-quantum-vault',
     cat: 'Privacy & Custody',
+    liveTag: 'LIVE TESTNET + NAUTILUS',
     parity: '16/16 exact',
-    desc: '10 zero-fork post-quantum architectures (Multi-Device Hash Vault, Dynamic Unlimited DAO, Eltoo Payment Channel, Inheritance Vault, 3-of-5 Bridge Guard + Factoring-Free BIP-340 FROST) plus a zero-dependency Pure-JS Browser Tx SDK proven against Scala SigmaPropVerifier.',
-    meta: '560 B L1-128 WOTS+ sig · 0.02%–3.54% block cost · Live JS Tx Builder'
+    desc: '10 zero-fork post-quantum architectures (Multi-Device Hash Vault, Dynamic Unlimited DAO, Eltoo Payment Channel, Inheritance Vault, 3-of-5 Bridge Guard + Factoring-Free BIP-340 FROST) plus a Pure-JS Browser Tx SDK connected to live Ergo Testnet height & Nautilus EIP-12.',
+    meta: '560 B L1-128 WOTS+ sig · 0.02%–3.54% block · Live Testnet + Nautilus Tab 7'
+  },
+  {
+    name: 'Ergo Red-Team Lab (v0.2.0)',
+    repo: 'ergo-redteam-lab',
+    cat: 'DAO, Trust & Security',
+    liveTag: 'DROP-IN AUDIT CLI + SARIF',
+    parity: '6/6 exact',
+    desc: 'Drop-in ErgoScript audit CLI (10 ERGO-SEC eUTXO static rules, SARIF 2.1.0 / JSON / HTML reports, GitHub Code Scanning CI workflow) + browser paste-any-.es auditor + 25-mutator eUTXO adversarial fuzzer & 6 CTF challenges.',
+    meta: 'audit-file CLI · SARIF 2.1.0 · 10 ERGO-SEC Rules · 25 Real Mutators'
+  },
+  {
+    name: 'Ergo Social Recovery',
+    repo: 'ergo-social-recovery',
+    cat: 'Privacy & Custody',
+    liveTag: 'LIVE TESTNET + NAUTILUS',
+    parity: '2/2 exact',
+    desc: 'Seedless smart wallet with 2-of-3 time-locked guardian recovery (zero instant theft), 1-block Owner Instant Veto, and 0-sig key rotation + DailyLimitVault (284 B) — deploy & watch real Testnet boxes directly via Nautilus EIP-12!',
+    meta: 'Live Testnet P2S + Nautilus Lock · 14/14 JS<->Scala Verified · 0.03%–0.06%'
+  },
+  {
+    name: 'Ergo Atomic Swaps',
+    repo: 'ergo-atomic-swaps',
+    cat: 'Bridges & Oracles',
+    liveTag: 'LIVE TESTNET + NAUTILUS',
+    parity: '2/2 exact',
+    desc: 'Cross-chain BTC/LN/EVM SHA-256 HTLC with gasless submarine-swap relayer sweep (0.02%) + 83-byte Scriptless Adaptor PTLC (zero hash on Ergo) — lock & watch live Testnet PTLC / HTLC swap boxes directly via Nautilus EIP-12!',
+    meta: 'Live Testnet P2S + Nautilus Lock · 83 B PTLC (0.10%) · 0-Sig HTLC (0.02%)'
   },
   {
     name: 'Ergo Bitcoin SPV Relay',
@@ -112,14 +176,6 @@ const LABS = [
     parity: '2/2 exact',
     desc: 'Monero-style Linkable Ring Signatures natively on Ergo L1 with zero SNARKs: atLeast(1, ring.map(proveDHTuple(G, H_nums, pk, I))) + InsertOnly AvlTree (0x01) key-image nullifiers + gasless Anonymous AI Agent API Vouchers with R4 invoice receipts.',
     meta: '1-of-8 Anon Withdraw: 448 B proof (0.62%) · AI Voucher: 224 B (0.34%)'
-  },
-  {
-    name: 'Ergo Red-Team Lab',
-    repo: 'ergo-redteam-lab',
-    cat: 'DAO, Trust & Security',
-    parity: '6/6 exact',
-    desc: 'Reusable 25-mutator eUTXO adversarial transaction fuzzer on sigma-state 6.0.3 (Double-Satisfaction clone, AvlTree flag downgrade, rent backdating, oracle spoof, trailing witness bytes, 1-nanoERG skim) + 6 interactive Vulnerable-vs-Hardened CTF challenges.',
-    meta: '25 Real Mutators · 6/6 Vulnerable Auto-Broken · 6/6 Hardened = 100%'
   },
   {
     name: 'Ergo Header Primitives',
@@ -186,14 +242,6 @@ const LABS = [
     meta: '0-Sig Resolve: 0.03% · Blind Forfeit Claim: 4.0× payout (0.05%)'
   },
   {
-    name: 'Ergo Atomic Swaps',
-    repo: 'ergo-atomic-swaps',
-    cat: 'Bridges & Oracles',
-    parity: '2/2 exact',
-    desc: 'Cross-chain BTC/LN/EVM SHA-256 HTLC with gasless submarine-swap relayer sweep (0.02%) + 83-byte Scriptless Adaptor PTLC extracting real t = (s - s\') mod n from Schnorr signatures for zero-hash unlinkable multi-hop swaps!',
-    meta: 'Scriptless PTLC: 83 B tree (0.10%) · Gasless HTLC Relay: 0.02% (0 sigs)'
-  },
-  {
     name: 'Ergo Creator Royalties',
     repo: 'ergo-creator-royalties',
     cat: 'DeFi & Markets',
@@ -232,29 +280,35 @@ const LABS = [
     parity: '2/2 exact',
     desc: 'Zero-bad-debt 5× Long/Short PerpetualMarginPosition with exact BigInt mark-to-market PnL, continuous block-height funding & 0-sig liquidation + 0-sig cash-settled European Call/Put structured options reading authenticated dataInputs(0).',
     meta: '5× Close: 0.07% · 0-Sig Liq: 0.03% · 0-Sig European Option: 0.02%'
-  },
-  {
-    name: 'Ergo Social Recovery',
-    repo: 'ergo-social-recovery',
-    cat: 'Privacy & Custody',
-    parity: '2/2 exact',
-    desc: 'Seedless smart wallet with 2-of-3 time-locked guardian recovery (zero instant theft), 1-block Owner Instant Veto, and 0-sig key rotation + DailyLimitVault capping mobile/AI-agent hot-key spending per rolling 24h window with Cold Master override.',
-    meta: '1-Block Veto: 0.06% · 0-Sig Finalize: 0.03% · DailyLimit: 284 B (0.06%)'
   }
 ];
 
-const CATS = ['All (20)', 'DeFi & Markets', 'Privacy & Custody', 'DAO, Trust & Security', 'Bridges & Oracles'];
+const CATS = ['All (20)', 'Live Testnet & Tools (4)', 'DeFi & Markets', 'Privacy & Custody', 'DAO, Trust & Security', 'Bridges & Oracles'];
 let curCat = 'All (20)';
+
+function copyText(id, btn) {
+  const txt = document.getElementById(id).textContent.trim();
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  const orig = btn.textContent;
+  btn.textContent = 'Copied ✔';
+  setTimeout(() => { btn.textContent = orig; }, 1600);
+}
 
 function render() {
   document.getElementById('filters').innerHTML = CATS.map(c =>
     `<button class="fbtn ${c === curCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
   ).join('');
-  const list = curCat === 'All (20)' ? LABS : LABS.filter(l => l.cat === curCat);
+  const list = curCat === 'All (20)'
+    ? LABS
+    : (curCat === 'Live Testnet & Tools (4)' ? LABS.filter(l => Boolean(l.liveTag)) : LABS.filter(l => l.cat === curCat));
   document.getElementById('grid').innerHTML = list.map(l => `
-    <article class="card">
+    <article class="card ${l.liveTag ? 'featured' : ''}">
       <div>
-        <div class="card-top"><span class="cat">${l.cat}</span><span class="parity">✔ ${l.parity}</span></div>
+        <div class="card-top">
+          <span class="cat">${l.cat}</span>
+          ${l.liveTag ? `<span class="tag-live">${l.liveTag}</span>` : ''}
+          <span class="parity">✔ ${l.parity}</span>
+        </div>
         <h2>${l.name}</h2>
         <p>${l.desc}</p>
         <div class="meta">${l.meta}</div>
@@ -268,6 +322,20 @@ function render() {
 }
 function setCat(c) { curCat = c; render(); }
 render();
+
+// Live Ergo Testnet Height Ticker via ergo-testnet-kit.js:
+(async function syncHubTestnet() {
+  if (!window.ErgoTestnetKit) return;
+  try {
+    const st = await window.ErgoTestnetKit.fetchNetworkState();
+    document.getElementById('hubHeightVal').textContent = `#${st.height.toLocaleString()}`;
+    document.getElementById('hubHeightSub').textContent = `Live Testnet · blockVer ${st.blockVersion || 'v6'}`;
+    document.getElementById('hubLiveBadge').textContent = `LIVE Ergo Testnet #${st.height.toLocaleString()}`;
+  } catch (_) {
+    document.getElementById('hubHeightVal').textContent = 'Testnet API';
+    document.getElementById('hubLiveBadge').textContent = 'Ergo Testnet + Nautilus Ready';
+  }
+})();
 </script>
 </body>
 </html>

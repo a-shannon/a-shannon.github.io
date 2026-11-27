@@ -1,8 +1,15 @@
-# Ergo Sigma v6 Zero-Fork Open-Source Lab Suite
+# Ergo Sigma v6 Zero-Fork Open-Source Lab Suite & Reusable Tooling
 
 Live Interactive Showcase Portal: **https://a-shannon.github.io/**
 
-Twenty open-source MIT reference repositories exploring Ergo Sigma v6 (`treeVersion = 3`) L1 primitives—**60 / 60 contracts verified 100% byte-for-byte against official `ergo-6.0.3.jar`**, green GitHub Actions CI, and 20 live interactive browser playgrounds:
+Twenty open-source MIT reference repositories exploring Ergo Sigma v6 (`treeVersion = 3`) L1 primitives—**60 / 60 contracts verified 100% byte-for-byte against official `ergo-6.0.3.jar`**, green GitHub Actions CI, 20 live interactive browser playgrounds, PLUS two immediately reusable developer tools:
+
+- **Drop-In Pure-JS Ergo Testnet & Nautilus EIP-12 Kit (`lib/ergo-testnet-kit.js`)**: Zero dependencies, RFC 7693 Blake2b-256, exact Sigma v6 `ValueSerializer` encoders (proven **14/14 byte-for-byte** against Scala `sigma-state 6.0.3` in CI), live Testnet Explorer/Node client, and hard Testnet-guarded Nautilus EIP-12 tx builder (`<script src="https://a-shannon.github.io/lib/ergo-testnet-kit.js"></script>`). Connected live in **`ergo-social-recovery`**, **`ergo-atomic-swaps`**, and **`ergo-quantum-vault`**!
+- **Drop-In ErgoScript Static + Red-Team Audit CLI (`ergo-redteam-lab` v0.2.0)**: Run `sbt "run audit-file your_contract.es --sarif report.sarif --fail-on-error"` in CI (10 `ERGO-SEC` eUTXO static rules, GitHub Code Scanning SARIF 2.1.0, JSON/HTML reports, 25 adversarial transaction mutators) or paste any `.es` file directly into the browser auditor!
+
+---
+
+## All 20 Reference Suites (60/60 Verified on `ergo-6.0.3.jar`)
 
 1. **[Ergo Quantum Vault](https://a-shannon.github.io/ergo-quantum-vault/)** ([repo](https://github.com/a-shannon/ergo-quantum-vault)) — 10 zero-fork post-quantum custody, DAO, Eltoo, Inheritance & FROST architectures + pure-JS browser Tx SDK (`16/16` parity).
 2. **[Ergo Bitcoin SPV](https://a-shannon.github.io/ergo-bitcoin-spv/)** ([repo](https://github.com/a-shannon/ergo-bitcoin-spv)) — Guardianless on-chain Bitcoin SPV Header Relay + BTC→ERG atomic escrow (`2/2` parity).
