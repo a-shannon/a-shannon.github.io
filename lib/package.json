@@ -8,6 +8,9 @@
     "type": "git",
     "url": "https://github.com/a-shannon/a-shannon.github.io.git"
   },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "homepage": "https://a-shannon.github.io/",
   "main": "./ergo-testnet-kit.js",
   "module": "./ergo-testnet-kit.mjs",

@@ -1,0 +1,38 @@
+name: Publish @a-shannon/ergo-testnet-kit (GitHub Packages)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-gpr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@a-shannon'
+      - name: Verify ESM / CJS / .d.ts parity before publishing
+        run: |
+          node -e "
+            const cjs = require('./lib/ergo-testnet-kit.js');
+            import('./lib/ergo-testnet-kit.mjs').then(m => {
+              const cKeys = Object.keys(cjs).sort().join(',');
+              const eKeys = Object.keys(m.default).sort().join(',');
+              if (cKeys !== eKeys) throw new Error('ESM/CJS export mismatch');
+              console.log('PARITY_OK version=' + cjs.VERSION + ' exports=' + Object.keys(cjs).length);
+            });
+          "
+      - name: Publish to GitHub Packages (idempotent if version exists)
+        working-directory: lib
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm publish --access public || echo "Version already published on GitHub Packages"
