@@ -95,9 +95,9 @@
     </div>
 
     <div class="tool-card">
-      <h2>2. ErgoScript + Bytecode AST + Live Mainnet Auditor (<code>ergo-redteam-lab</code> v0.5.0)</h2>
-      <p><strong>Live on GitHub Marketplace</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.5.0</code>), <strong>Docker GHCR</strong>, <strong><code>pre-commit</code> hook</strong> &amp; fat JAR (~2s in CI): <strong>18 rules</strong>, recursive <code>audit-dir</code>, live read-only <code>audit-live</code> calibrated across <strong>30 unique Mainnet P2S contracts (&gt; 964k ERG) + 5 Testnet Sigma v6 covenants (0 FP ERRORs)</strong>, plus <strong><code>init-fuzz</code></strong> 25-mutator ScalaTest generator!</p>
-      <div class="codebox" id="cliSnippet">docker run --rm -v "$PWD:/work" ghcr.io/a-shannon/ergo-redteam-lab:0.5.0 audit-dir /work/contracts</div>
+      <h2>2. ErgoScript + Bytecode AST + Live Mainnet Auditor (<code>ergo-redteam-lab</code> v0.6.0)</h2>
+      <p><strong>Live on GitHub Marketplace</strong> (<code>uses: a-shannon/ergo-redteam-lab@v0.6.0</code>), <strong>Docker GHCR</strong>, <strong><code>pre-commit</code> hook</strong> &amp; fat JAR (~2s in CI): <strong>22 rules (12 SEC + 10 AST)</strong> with lexical <code>BlockValue</code>/<code>ValDef</code> scoping, <code>atLeast(&lt;=0)</code> &amp; <code>ProveDlog(Infinity)</code> identity checks, live read-only <code>audit-live</code> calibrated across <strong>30 unique Mainnet P2S contracts (&gt; 964k ERG) + 5 Testnet Sigma v6 covenants (0 FP ERRORs)</strong>, plus <strong><code>init-fuzz</code></strong>!</p>
+      <div class="codebox" id="cliSnippet">docker run --rm -v "$PWD:/work" ghcr.io/a-shannon/ergo-redteam-lab:0.6.0 audit-dir /work/contracts</div>
       <div class="actions">
         <button class="btn" onclick="copyText('cliSnippet', this)">Copy Docker Cmd</button>
         <a class="btn ok" href="https://github.com/marketplace/actions/ergo-red-team-security-audit" target="_blank" rel="noopener">GitHub Marketplace ↗</a>
@@ -119,8 +119,8 @@
     </div>
     <div class="actions">
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/bb4162a3dee977eb3f9f9b6f4d5a9e11e8d8d342cc8b9e5fd878c2f98cf55675" target="_blank" rel="noopener">PQ WOTS+ Leaf #0 · 0 B (#670,037) ↗</a>
-      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/999156e140b20b744254fa02ecb7e4c8d09f02fa0b7b42c6dddd0bf7060cd1a6" target="_blank" rel="noopener">1-of-8 Ring eCash · 448 B (#670,421) ↗</a>
-      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/5e99f88e1fdef99f91472868aca29741e8c0b5a1f7b7e4ee6696ec225a9cd1bb" target="_blank" rel="noopener">BTC Mainnet SPV #0→#3 · 0 B (#670,421) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/c4d72fb22abdc50d9f88ca5e1a7be9067a91ecef5db05e75e9d231c7a74fac7d" target="_blank" rel="noopener">1-of-8 Ring eCash v2 · 448 B (#672,939) ↗</a>
+      <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/2c1eb1b7177a9ee430af200c431335d2c71ecaf91b1cbe1baea4911205fc7694" target="_blank" rel="noopener">BTC SPV v2 #0→#3 · 0 B (#672,939) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/d6c940b185f57c10c766fb6a69bf5b87c5646cb63b13b0e5c3ad931ecbbdaa0e" target="_blank" rel="noopener">BTC #170–#172 Relay (#670,503) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/e48e58c35974118c7547107baa0e3512d96f18614b94960792c58e6f1577daaa" target="_blank" rel="noopener">83 B Zero-Hash PTLC (#669,944) ↗</a>
       <a class="btn sec" href="https://testnet.ergoplatform.com/en/transactions/37d36d21d4f0164ce30aa76206242c685f68674dc5699497bf952f7aae9ef24d" target="_blank" rel="noopener">1-Block Owner Veto (#669,946) ↗</a>
@@ -148,7 +148,7 @@ const LABS = [
     meta: '27/27 Scala Tests · Blocks #670,037 & #670,787 · 10k-Guardian AVL+ Scaling'
   },
   {
-    name: 'Ergo Red-Team Lab (v0.5.0)',
+    name: 'Ergo Red-Team Lab (v0.6.0)',
     repo: 'ergo-redteam-lab',
     cat: 'DAO, Trust & Security',
     liveTag: 'GITHUB MARKETPLACE + GHCR',
@@ -197,8 +197,8 @@ const LABS = [
     cat: 'Privacy & Custody',
     liveTag: 'PURE-JS 1-OF-8 RING PROVER',
     parity: '2/2 exact',
-    desc: '100% Pure-JS browser 1-of-N Gasless Linkable Ring Signature prover (448 B native COR(proveDHTuple), verified TRUE on Scala SigmaPropVerifier 6.0.3 with 0 SNARKs & 0 WASM!) + Nautilus Deposit & live mined Block #670,421 pool with HTTP 400 double-spend rejection!',
-    meta: 'Pure-JS 448 B Ring Prover (0.62%) · Mined Block #670,421 · Nautilus Deposit'
+    desc: '100% Pure-JS browser 1-of-N Gasless Linkable Ring Signature prover (448 B native COR(proveDHTuple), verified TRUE on Scala SigmaPropVerifier 6.0.3 with 0 SNARKs & 0 WASM!) + Nautilus Deposit & live hardened v2 (753 B) Block #672,939 pool with HTTP 400 double-spend rejection!',
+    meta: 'Pure-JS 448 B Ring Prover (0.64%) · Hardened v2 #672,939 · Nautilus Deposit'
   },
   {
     name: 'Ergo Header Primitives',
