@@ -119,6 +119,7 @@ export interface ErgoTestnetKitApi {
   readonly VERSION: string;
   readonly DEFAULT_TESTNET_API: string;
   readonly DEFAULT_LOCAL_NODE: string;
+  readonly DEFAULT_PUBLIC_NODE: string;
   readonly TESTNET_EXPLORER_WEB: string;
   readonly MINER_FEE_ERGO_TREE: string;
 
@@ -140,6 +141,7 @@ export interface ErgoTestnetKitApi {
   fetchNetworkState(apiBase?: string): Promise<NetworkState>;
   fetchBestNetworkState(endpoints?: string[]): Promise<NetworkState>;
   fetchUnspentBoxes(address: string, apiBase?: string, limit?: number): Promise<UnspentBoxesPage>;
+  fetchUnspentByTokenId(tokenId: string, apiBase?: string, limit?: number): Promise<UnspentBoxesPage>;
   submitSignedTx(signedTx: unknown, apiBase?: string): Promise<BroadcastResult>;
 
   connectNautilus(opts?: { requireTestnet?: boolean }): Promise<NautilusWalletContext>;
@@ -207,6 +209,7 @@ export default kit;
 export const VERSION: string;
 export const DEFAULT_TESTNET_API: string;
 export const DEFAULT_LOCAL_NODE: string;
+export const DEFAULT_PUBLIC_NODE: string;
 export const TESTNET_EXPLORER_WEB: string;
 export const MINER_FEE_ERGO_TREE: string;
 export const blake2b256: ErgoTestnetKitApi["blake2b256"];
@@ -224,6 +227,7 @@ export const normalizeBoxForEip12: ErgoTestnetKitApi["normalizeBoxForEip12"];
 export const fetchNetworkState: ErgoTestnetKitApi["fetchNetworkState"];
 export const fetchBestNetworkState: ErgoTestnetKitApi["fetchBestNetworkState"];
 export const fetchUnspentBoxes: ErgoTestnetKitApi["fetchUnspentBoxes"];
+export const fetchUnspentByTokenId: ErgoTestnetKitApi["fetchUnspentByTokenId"];
 export const submitSignedTx: ErgoTestnetKitApi["submitSignedTx"];
 export const connectNautilus: ErgoTestnetKitApi["connectNautilus"];
 export const signAndSubmitNautilus: ErgoTestnetKitApi["signAndSubmitNautilus"];
